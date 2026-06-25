@@ -241,24 +241,11 @@ const FlowCanvas = ({ onNodeClick }: FlowCanvasProps) => {
   // 同步到 store
   const handleNodesChange: OnNodesChange = useCallback((changes) => {
     onNodesChange(changes);
-    // 使用 setTimeout 确保状态更新后再同步
-    setTimeout(() => {
-      setNodes((currentNodes) => {
-        setStoreNodes(currentNodes);
-        return currentNodes;
-      });
-    }, 0);
-  }, [onNodesChange, setNodes, setStoreNodes]);
+  }, [onNodesChange]);
 
   const handleEdgesChange: OnEdgesChange = useCallback((changes) => {
     onEdgesChange(changes);
-    setTimeout(() => {
-      setEdges((currentEdges) => {
-        setStoreEdges(currentEdges);
-        return currentEdges;
-      });
-    }, 0);
-  }, [onEdgesChange, setEdges, setStoreEdges]);
+  }, [onEdgesChange]);
 
   const handleConnect: OnConnect = useCallback((connection: Connection) => {
     console.log('Connection created:', connection);
